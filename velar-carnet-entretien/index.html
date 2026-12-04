@@ -300,6 +300,63 @@ h2{font-family:Georgia,"Times New Roman",serif;font-size:27px;font-weight:400;le
  #printSheet{color:#20231f!important}
 }
 </style>
+
+<style>
+/* VELAR — quiet British luxury */
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{
+ --bg:#f4f1e9!important;--paper:#f8f6f0!important;--ink:#202923!important;
+ --muted:#77796f!important;--line:#d5d0c4!important;--accent:#9a7950!important;
+ --green:#26372f!important;--radius:0px!important;
+}
+html,body{background:var(--bg)!important;color:var(--ink)!important;font-family:'DM Sans',sans-serif!important;-webkit-font-smoothing:antialiased}
+body{letter-spacing:.005em}
+h1,h2,h3,.stat-value,.metric-value,.hero-title,.display,.vehicle-title{
+ font-family:'Bodoni Moda','Times New Roman',serif!important;
+ font-weight:400!important;letter-spacing:-.045em!important;
+}
+h1{font-size:clamp(2.8rem,7vw,5.6rem)!important;line-height:.98!important}
+h2{font-size:clamp(2rem,4vw,3rem)!important;line-height:1.08!important}
+p{line-height:1.75}
+.section-kicker,.eyebrow,.stat-label,.label,.field label,.table-hint,.footer,.quick-list,.table-type{
+ font-family:'DM Sans',sans-serif!important;letter-spacing:.15em!important;
+ font-size:.66rem!important;font-weight:600!important;text-transform:uppercase!important;
+ color:var(--muted)!important
+}
+.section-kicker{color:var(--accent)!important}
+button,.primary,.secondary,.filter,.icon-btn,.mini,input,select,textarea{
+ font-family:'DM Sans',sans-serif!important;border-radius:0!important
+}
+button,.primary{letter-spacing:.04em!important;font-weight:600!important}
+.primary,button.primary{background:var(--green)!important;color:#f8f6f0!important;border:1px solid var(--green)!important;box-shadow:none!important}
+.primary:hover,button.primary:hover{background:#344a3e!important}
+.filter{border-radius:0!important}
+.filter.active{color:var(--accent)!important;border-bottom:1px solid var(--accent)!important}
+.panel,.card,.stat,.metric,.modal{border-radius:0!important;box-shadow:none!important}
+.panel{background:transparent!important;border-color:var(--line)!important}
+.stat,.metric{background:transparent!important}
+.stat-value,.metric-value{font-size:clamp(2rem,4vw,3.15rem)!important}
+.hero,.hero-section{border-radius:0!important}
+.history-table th{font-family:'DM Sans',sans-serif!important;font-size:.65rem!important;letter-spacing:.13em!important;color:var(--muted)!important}
+.history-table td{font-size:.88rem!important;line-height:1.65!important}
+.history-table .date-cell{color:var(--accent)!important;font-weight:600!important}
+.table-type{display:inline-block!important;background:#e9e3d8!important;color:#806342!important;padding:5px 9px!important;letter-spacing:.08em!important}
+.table-note{font-size:.84rem!important;color:var(--muted)!important;line-height:1.8!important}
+input,select,textarea{background:#f8f6f0!important;border:1px solid var(--line)!important;color:var(--ink)!important;padding:13px!important}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--accent)!important;border-color:var(--accent)!important}
+.modal{background:var(--paper)!important;border:1px solid var(--line)!important}
+.modal-head{border-bottom:1px solid var(--line)!important}
+.footer{border-top:1px solid var(--line)!important}
+.quick{border-bottom:1px solid var(--line)!important}
+a{color:var(--accent)}
+@media(max-width:700px){
+ h1{font-size:3.1rem!important}
+ h2{font-size:2.1rem!important}
+ .stat-value,.metric-value{font-size:2.15rem!important}
+ .section-kicker{letter-spacing:.18em!important}
+}
+</style>
+
 </head>
 <body>
 <div class="shell"><header class="topbar"><div class="brand" aria-label="Range Rover Velar"><span class="brand-main">RANGE ROVER</span><span class="brand-divider">／</span><span class="brand-sub">VELAR</span></div><div class="top-actions"><button class="ghost-btn" id="printAllBtn" type="button">Imprimer / PDF</button><button class="ghost-btn" id="exportBtn">↓ Exporter</button><button class="icon-btn" id="importBtn" aria-label="Importer une sauvegarde">↑</button><input type="file" id="importFile" accept="application/json" hidden></div></header>
