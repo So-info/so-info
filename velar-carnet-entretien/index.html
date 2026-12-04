@@ -357,6 +357,114 @@ a{color:var(--accent)}
 }
 </style>
 
+
+<style>
+/* ATELIER VELAR — bespoke grand-touring aesthetic */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500;600&display=swap');
+:root{
+ --bg:#101713!important;--panel:#151e19!important;--line:#354239!important;
+ --muted:#a5aa9f!important;--text:#f0eee6!important;--gold:#b69a68!important;
+ --gold2:#d5c29a!important;--shadow:0 24px 70px #0007!important;
+}
+html,body{background:var(--bg)!important;color:var(--text)!important;font-family:'Manrope',sans-serif!important;font-weight:400!important;letter-spacing:.015em!important}
+.shell{max-width:1500px!important;padding-left:clamp(18px,4vw,64px)!important;padding-right:clamp(18px,4vw,64px)!important}
+.topbar{height:88px!important;border-bottom:1px solid #b69a684d!important}
+.brand{font-family:'Manrope',sans-serif!important;font-size:12px!important;letter-spacing:.28em!important;font-weight:500!important}
+.brand-main{color:#f3f0e7!important}.brand-sub{color:var(--gold2)!important;font-size:9px!important;letter-spacing:.34em!important}
+.hero{margin-top:24px!important;min-height:510px!important;grid-template-columns:1fr 1.12fr!important;background:#17211b!important;border:1px solid #b69a6845!important;border-radius:2px!important;box-shadow:0 25px 65px #0005!important}
+.hero-copy{padding:clamp(30px,5vw,76px)!important}
+.hero-copy:before{font:italic 210px/1 'Cormorant Garamond',serif!important;color:#c8b4870c!important;right:5%!important;top:2%!important}
+.eyebrow,.section-kicker{font-family:'Manrope',sans-serif!important;color:var(--gold2)!important;font-size:9px!important;letter-spacing:.32em!important;font-weight:500!important}
+h1,h2,.stat strong,.entry-date b,.panel-head h2,#modalTitle{
+ font-family:'Cormorant Garamond',Georgia,serif!important;font-weight:400!important;letter-spacing:-.025em!important
+}
+h1{font-size:clamp(54px,6.2vw,88px)!important;line-height:.88!important;margin:24px 0 18px!important}
+h2,.panel-head h2{font-size:clamp(28px,3vw,39px)!important;line-height:1!important}
+.subline{font-size:12px!important;line-height:1.9!important;color:#c3c6bc!important;max-width:400px!important;font-weight:300!important}
+.specs{gap:30px!important;margin-top:38px!important}
+.spec{border-left:1px solid var(--gold)!important;padding-left:14px!important}
+.spec b{font-family:'Cormorant Garamond',serif!important;font-size:25px!important;font-weight:400!important}
+.spec small{font-size:8px!important;letter-spacing:.2em!important;color:#a8aa9f!important}
+.hero-image{min-height:510px!important;background:#1a211c!important}
+.hero-image img{filter:saturate(.58) contrast(1.05)!important}
+.hero-image:after{background:linear-gradient(90deg,#17211b 0%,#17211b26 20%,transparent 55%),linear-gradient(0deg,#10171355,transparent 55%)!important}
+.hero-tag{border:1px solid #d5c29a88!important;background:#101713b8!important;color:#e5d8bb!important;font-size:8px!important;letter-spacing:.25em!important;padding:11px 15px!important}
+.stats{gap:0!important;margin:22px 0 44px!important;border-top:1px solid #b69a685c!important;border-bottom:1px solid #b69a685c!important}
+.stat{background:transparent!important;border:0!important;border-right:1px solid #b69a6840!important;border-radius:0!important;padding:22px 25px!important;min-height:110px!important}
+.stat:last-child{border-right:0!important}
+.stat label{font-size:8px!important;letter-spacing:.23em!important;color:#a5aa9f!important;margin-bottom:14px!important}
+.stat strong{font-size:37px!important;color:#f0eee6!important;font-weight:400!important}
+.stat em{color:var(--gold2)!important;font-size:10px!important}
+.main-grid{gap:25px!important}
+.panel{background:transparent!important;border:0!important;border-top:1px solid #b69a685c!important;border-radius:0!important;padding:27px 0!important}
+.panel-head{margin-bottom:26px!important;align-items:end!important}
+.primary{background:var(--gold)!important;border:1px solid var(--gold)!important;color:#151a15!important;border-radius:1px!important;padding:14px 22px!important;font-size:10px!important;letter-spacing:.12em!important;text-transform:uppercase!important;font-weight:600!important}
+.primary:hover{background:var(--gold2)!important;transform:none!important}
+.filterbar{gap:22px!important;border-bottom:1px solid #b69a6840!important;padding-bottom:12px!important}
+.filter{border:0!important;border-radius:0!important;padding:8px 0!important;background:transparent!important;color:#9da49a!important;font-size:9px!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+.filter.active{color:var(--gold2)!important;background:transparent!important;border-bottom:1px solid var(--gold)!important}
+.history-table-wrap{border:1px solid #b69a6838!important;border-radius:0!important;background:#131b16!important;box-shadow:none!important}
+.history-table{min-width:760px!important}
+.history-table th{background:#1b251e!important;color:var(--gold2)!important;border-bottom:1px solid #b69a6866!important;font-size:8px!important;letter-spacing:.2em!important;font-weight:500!important;padding:16px 14px!important}
+.history-table td{border-bottom:1px solid #354239!important;color:#d9d9cf!important;padding:17px 14px!important;font-size:11px!important}
+.history-table tbody tr:hover{background:#1a241e!important}
+.history-table td strong{font-family:'Cormorant Garamond',serif!important;font-size:18px!important;font-weight:500!important;color:#f0eee6!important}
+.history-table .date-cell{color:var(--gold2)!important;font-family:'Cormorant Garamond',serif!important;font-size:17px!important}
+.table-type{border-radius:0!important;background:#263128!important;border:1px solid #67745c!important;color:#d7d2bb!important;font-size:8px!important;letter-spacing:.1em!important;padding:5px 8px!important}
+.table-type.repair{background:#30251f!important;border-color:#856c55!important;color:#e0c3a6!important}
+.table-note{color:#aeb5aa!important;font-size:11px!important;line-height:1.8!important}
+.mini,.icon-btn,.ghost-btn{border-radius:0!important;border-color:#536052!important;color:#c9cabe!important;background:transparent!important}
+.mini:hover,.icon-btn:hover,.ghost-btn:hover{border-color:var(--gold)!important;color:var(--gold2)!important}
+.side-stack{gap:24px!important}
+.vehicle-details{gap:22px 18px!important}
+.detail label{font-size:8px!important;letter-spacing:.2em!important;color:#a9aa9f!important}
+.detail span{font-size:12px!important;color:#e5e3d9!important}
+.gallery{gap:5px!important}
+.gallery img,.gallery img:first-child{border-radius:0!important;filter:saturate(.58)!important}
+.gallery img:hover{filter:saturate(.9)!important;transform:none!important}
+.quick{font-size:10px!important;color:#dddcd2!important;border-color:#354239!important}
+.footer{border-color:#b69a6845!important;color:#8e978c!important;font-size:8px!important;letter-spacing:.16em!important}
+.modal{background:#17211b!important;border:1px solid #b69a6866!important;border-radius:1px!important}
+.modal-head{border-bottom:1px solid #b69a6845!important;padding-bottom:15px!important}
+.modal-head h2{font-size:32px!important}
+.field label{color:#b4ad99!important;letter-spacing:.17em!important}
+.field input,.field select,.field textarea{background:#101713!important;border:1px solid #465348!important;border-radius:0!important;color:#f0eee6!important}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)!important}
+.toast{border-radius:0!important;background:var(--gold)!important;color:#111812!important}
+.table-hint{color:#929a8f!important;font-size:8px!important;letter-spacing:.08em!important}
+@media(max-width:900px){.hero{min-height:420px!important}.hero-image{min-height:420px!important}}
+@media(max-width:650px){
+ .shell{padding:0 16px 38px!important}
+ .topbar{min-height:65px!important;height:auto!important}
+ .hero{grid-template-columns:1fr!important;margin-top:14px!important;min-height:0!important}
+ .hero-image{grid-row:1!important;min-height:250px!important;height:250px!important}
+ .hero-image:after{background:linear-gradient(0deg,#17211b 0%,transparent 50%)!important}
+ .hero-copy{padding:24px 22px 32px!important;text-align:left!important;align-items:flex-start!important}
+ .hero-copy:before{font-size:145px!important;top:12px!important;right:8px!important}
+ h1{font-size:58px!important;margin:18px 0 14px!important}
+ .subline{font-size:11px!important}
+ .specs{justify-content:flex-start!important;gap:22px!important;margin-top:25px!important}
+ .spec b{font-size:22px!important}
+ .stats{grid-template-columns:1fr 1fr!important;margin:16px 0 32px!important}
+ .stat{padding:16px 10px!important;min-height:91px!important;text-align:left!important}
+ .stat:nth-child(2){border-right:0!important}
+ .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid #b69a6840!important}
+ .stat label{font-size:7px!important;min-height:24px!important;line-height:1.5!important}
+ .stat strong{font-size:29px!important}
+ .main-grid{gap:20px!important}
+ .panel{padding:23px 0!important}
+ .panel-head h2{font-size:30px!important}
+ .primary{padding:12px 14px!important;font-size:9px!important}
+ .filterbar{gap:15px!important;overflow-x:auto;flex-wrap:nowrap!important}
+ .filter{white-space:nowrap!important;font-size:8px!important}
+ .history-table{min-width:720px!important}
+ .history-table th,.history-table td{padding:13px 10px!important}
+ .side-stack{display:flex!important}
+ .vehicle-details{gap:18px 12px!important}
+ .modal{border-radius:0!important}
+}
+</style>
+
 </head>
 <body>
 <div class="shell"><header class="topbar"><div class="brand" aria-label="Range Rover Velar"><span class="brand-main">RANGE ROVER</span><span class="brand-divider">／</span><span class="brand-sub">VELAR</span></div><div class="top-actions"><button class="ghost-btn" id="printAllBtn" type="button">Imprimer / PDF</button><button class="ghost-btn" id="exportBtn">↓ Exporter</button><button class="icon-btn" id="importBtn" aria-label="Importer une sauvegarde">↑</button><input type="file" id="importFile" accept="application/json" hidden></div></header>
