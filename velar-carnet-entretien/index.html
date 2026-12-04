@@ -617,6 +617,26 @@ h1 span{color:#d2bd94!important}
 }
 </style>
 
+
+<style>
+/* Native iOS date control: align height and width with other fields */
+#entryDate{
+ display:block!important;box-sizing:border-box!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ height:50px!important;min-height:50px!important;max-height:50px!important;
+ padding:0 12px!important;margin:0!important;
+ -webkit-appearance:none!important;appearance:none!important;
+ border-radius:8px!important;text-align:left!important;
+ line-height:normal!important;font-size:16px!important;
+ color:#202923!important;background:#fff!important;color-scheme:light!important;
+}
+#entryDate::-webkit-date-and-time-value{ text-align:left!important;min-height:1.4em!important}
+#entryDate::-webkit-calendar-picker-indicator{opacity:.65!important;margin:0 2px 0 8px!important}
+@media(max-width:650px){
+ #entryDate{height:48px!important;min-height:48px!important;max-height:48px!important;padding:0 12px!important}
+}
+</style>
+
 </head>
 <body>
 <div class="shell"><header class="topbar"><div class="brand" aria-label="Range Rover Velar"><span class="brand-main">RANGE ROVER</span><span class="brand-divider">／</span><span class="brand-sub">VELAR</span></div><div class="top-actions"><button class="ghost-btn" id="printAllBtn" type="button">Imprimer / PDF</button><button class="ghost-btn" id="exportBtn">↓ Exporter</button><button class="icon-btn" id="importBtn" aria-label="Importer une sauvegarde">↑</button><input type="file" id="importFile" accept="application/json" hidden></div></header>
@@ -649,7 +669,7 @@ h1 span{color:#d2bd94!important}
  box.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>edit(b.dataset.edit)));
  box.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>del(b.dataset.delete)));
 }
-function open(r=null){$('entryForm').reset();$('entryId').value=r?.id||'';$('modalTitle').textContent=r?'Modifier l’intervention':'Nouvelle intervention';$('entryDate').value=r?.date||new Date().toISOString().slice(0,10);$('entryKm').value=r?.km??currentKm;$('entryType').value=r?.type||'Entretien';$('entryCategory').value=r?.category||'Vidange moteur';$('entryGarage').value=r?.garage||'';$('entryCost').value=r?.cost??'';$('entryNote').value=r?.note||'';$('modalBackdrop').classList.add('open');setTimeout(()=>$('entryDate').focus(),80)}function close(){$('modalBackdrop').classList.remove('open')}function edit(id){const r=records.find(x=>x.id===id);if(r)open(r)}function del(id){const r=records.find(x=>x.id===id);if(!r||!confirm(`Supprimer « ${r.category} » de l'historique ?`))return;records=records.filter(x=>x.id!==id);save();notify('Intervention supprimée')}function printHistory(onlyId=null){
+function open(r=null){$('entryForm').reset();$('entryId').value=r?.id||'';$('modalTitle').textContent=r?'Modifier l’intervention':'Nouvelle intervention';$('entryDate').value=r?.date||new Date().toISOString().slice(0,10);$('entryKm').value=r?.km??currentKm;$('entryType').value=r?.type||'Entretien';$('entryCategory').value=r?.category||'Vidange moteur';$('entryGarage').value=r?.garage||'';$('entryCost').value=r?.cost??'';$('entryNote').value=r?.note||'';$('modalBackdrop').classList.add('open');}function close(){$('modalBackdrop').classList.remove('open')}function edit(id){const r=records.find(x=>x.id===id);if(r)open(r)}function del(id){const r=records.find(x=>x.id===id);if(!r||!confirm(`Supprimer « ${r.category} » de l'historique ?`))return;records=records.filter(x=>x.id!==id);save();notify('Intervention supprimée')}function printHistory(onlyId=null){
  const list=onlyId?records.filter(r=>r.id===onlyId):[...records].sort((a,b)=>(a.date||'').localeCompare(b.date||''));
  if(!list.length){notify('Aucune intervention à imprimer');return}
  const sheet=$('printSheet');
