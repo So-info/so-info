@@ -156,6 +156,150 @@ button,input,select,textarea{-webkit-tap-highlight-color:transparent}
 }
 
 </style>
+<style>
+/* ── Nouvelle direction artistique : dossier automobile éditorial ── */
+:root{
+ --bg:#f1f0eb;--panel:#f8f7f3;--line:#d5d4cd;--muted:#777a73;--text:#20231f;
+ --gold:#a14d32;--gold2:#783b29;--shadow:none;
+}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;letter-spacing:0}
+.shell{max-width:1320px;padding:0 52px 64px}
+.topbar{height:82px;border-bottom:1px solid #bdbeb6}
+.brand{gap:10px;letter-spacing:.08em}
+.brand-main{font-size:13px;font-weight:800;color:#20231f}
+.brand-divider{color:#a14d32}
+.brand-sub{font-size:10px;letter-spacing:.28em;color:#777a73}
+.top-actions{gap:8px}
+.icon-btn,.ghost-btn{border:1px solid #bfc0b8;border-radius:0;color:#333831;padding:10px 14px;font-size:11px;background:transparent}
+.icon-btn:hover,.ghost-btn:hover{background:#20231f;border-color:#20231f;color:#fff}
+.hero{margin-top:0;min-height:510px;grid-template-columns:.82fr 1.18fr;background:transparent;border:0;border-radius:0;box-shadow:none;border-bottom:1px solid #bdbeb6}
+.hero-copy{padding:58px 52px 58px 0;justify-content:center}
+.hero-copy:before{display:none}
+.eyebrow,.section-kicker{font-size:10px;letter-spacing:.16em;color:#a14d32;font-weight:700}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(46px,5.2vw,72px);line-height:.98;letter-spacing:-.045em;font-weight:400;margin:24px 0 20px}
+h1 span{color:#a14d32!important}
+.subline{font-size:15px;line-height:1.75;color:#62665f;max-width:390px}
+.specs{gap:22px;margin-top:42px}
+.spec{border-left:1px solid #bfc0b8;padding-left:12px}
+.spec b{font-size:14px;font-weight:700}
+.spec small{font-size:9px;letter-spacing:.08em;color:#777a73}
+.hero-image{min-height:510px;background:#d7d6cf}
+.hero-image img{filter:none;object-position:center 55%}
+.hero-image:after{display:none}
+.hero-tag{right:18px;bottom:18px;background:#f1f0eb;color:#20231f;border:0;padding:10px 13px;font-size:9px;letter-spacing:.12em}
+.stats{grid-template-columns:repeat(4,1fr);gap:0;margin:0 0 54px;border-bottom:1px solid #bdbeb6}
+.stat{background:transparent;border:0;border-right:1px solid #d5d4cd;border-radius:0;padding:22px 24px 22px 0;min-height:0}
+.stat+ .stat{padding-left:24px}
+.stat:last-child{border-right:0}
+.stat label{font-size:9px;letter-spacing:.12em;color:#777a73;margin-bottom:12px}
+.stat strong{font-family:Georgia,"Times New Roman",serif;font-size:29px;font-weight:400;color:#20231f}
+.stat em{color:#a14d32}
+.main-grid{grid-template-columns:minmax(0,1.65fr) minmax(270px,.72fr);gap:64px}
+.panel{background:transparent;border:0;border-radius:0;padding:0}
+.panel-head{align-items:flex-end;margin-bottom:22px;padding-bottom:15px;border-bottom:1px solid #bdbeb6}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:27px;font-weight:400;letter-spacing:-.02em}
+.primary{border:0;border-radius:0;background:#20231f;color:#fff;padding:13px 18px;font-size:11px;font-weight:700}
+.primary:hover{background:#a14d32;color:#fff;transform:none}
+.filterbar{gap:0;border-bottom:1px solid #d5d4cd;margin-bottom:0}
+.filter{border:0;border-radius:0;padding:11px 14px;color:#777a73;font-size:10px}
+.filter:first-child{padding-left:0}
+.filter.active{background:transparent;color:#a14d32;border-bottom:2px solid #a14d32}
+.timeline{gap:0}
+.history-table-wrap{border:0;border-radius:0;background:transparent;box-shadow:none;overflow-x:auto}
+.history-table{min-width:720px;border-collapse:collapse;font-size:11px}
+.history-table th{position:static;background:transparent;color:#777a73;border-bottom:1px solid #bdbeb6;padding:15px 12px;font-size:9px;letter-spacing:.1em}
+.history-table th:first-child,.history-table td:first-child{padding-left:0}
+.history-table td{background:transparent;color:#41463f;border-bottom:1px solid #deded8;padding:18px 12px;font-size:11px}
+.history-table tbody tr:hover{background:#e9e8e1}
+.history-table td strong{font-size:12px;color:#20231f}
+.history-table .date-cell{color:#a14d32}
+.history-table .amount-cell{color:#20231f}
+.table-type{border:0;border-radius:0;background:#e8e4dc;color:#5d5a50;padding:4px 6px;font-size:9px}
+.table-type.repair{background:#f0e2dc;color:#8b412d}
+.table-type.admin{background:#e3e7e5;color:#46534c}
+.table-note{color:#777a73}
+.mini{border:1px solid #c9c9c1;border-radius:0;color:#5b6058;padding:7px 8px}
+.mini:hover{background:#20231f;color:#fff;border-color:#20231f}
+.table-hint{color:#888a83;text-align:left}
+.side-stack{gap:34px}
+.side-stack .panel{border-top:1px solid #bdbeb6;padding-top:16px}
+.side-stack .panel-head{border:0;padding:0;margin-bottom:20px}
+.side-stack h2{font-size:22px}
+.vehicle-details{gap:20px 14px}
+.detail label{font-size:9px;letter-spacing:.1em;color:#777a73}
+.detail span{font-size:12px;color:#282d27}
+#kmInput{background:transparent!important;border:0!important;border-bottom:1px solid #bdbeb6!important;border-radius:0!important;color:#20231f!important;padding:9px 0!important}
+.gallery{gap:5px}
+.gallery img{border-radius:0;filter:none;height:112px}
+.gallery img:first-child{height:160px}
+.quick-list{gap:0}
+.quick{border-bottom:1px solid #deded8;padding:12px 0;color:#333831;font-size:11px}
+.quick span:last-child{color:#777a73}
+.footer{border-top:1px solid #bdbeb6;color:#777a73;font-size:9px;letter-spacing:.04em;margin-top:56px;padding-top:16px}
+.modal-backdrop{background:#20231fcc;backdrop-filter:grayscale(1)}
+.modal{background:#f8f7f3;border:1px solid #c9c9c1;border-radius:0;box-shadow:none;color:#20231f}
+.modal-head{border-bottom:1px solid #d5d4cd;padding-bottom:15px}
+.modal-head h2{font-size:27px}
+.field label{color:#777a73;letter-spacing:.1em}
+.field input,.field select,.field textarea{background:#fff;border:1px solid #d1d1c9;border-radius:0;color:#20231f}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#a14d32}
+.hint{color:#777a73}
+.toast{border-radius:0;background:#20231f;color:#fff}
+.empty{border:0;border-top:1px solid #d5d4cd;border-bottom:1px solid #d5d4cd;border-radius:0;color:#777a73;padding:44px 20px}
+@media(max-width:900px){
+ .shell{padding:0 28px 48px}
+ .main-grid{grid-template-columns:1fr;gap:46px}
+ .side-stack{display:grid;grid-template-columns:1fr 1fr}
+ .side-stack .panel:first-child{grid-column:span 2}
+}
+@media(max-width:650px){
+ .shell{padding:0 17px 36px}
+ .topbar{height:auto;min-height:68px;justify-content:space-between;flex-wrap:wrap;padding:13px 0}
+ .brand{white-space:nowrap}
+ .top-actions{gap:5px}
+ .icon-btn,.ghost-btn{padding:8px 9px;font-size:10px}
+ .hero{display:flex;flex-direction:column-reverse;min-height:0;margin-top:0}
+ .hero-copy{padding:30px 0 27px;align-items:flex-start;text-align:left}
+ h1{font-size:49px;margin:17px 0 14px}
+ .subline{font-size:13px;max-width:100%}
+ .specs{margin-top:26px;gap:14px;justify-content:flex-start}
+ .spec b{font-size:12px}
+ .spec small{font-size:8px}
+ .hero-image{min-height:245px;height:245px;width:100%}
+ .hero-tag{font-size:8px;right:10px;bottom:10px}
+ .stats{grid-template-columns:1fr 1fr;margin:0 0 38px}
+ .stat,.stat+.stat{padding:15px 10px 15px 0;border-right:1px solid #d5d4cd;border-bottom:1px solid #d5d4cd}
+ .stat:nth-child(even){padding-left:14px;border-right:0}
+ .stat strong{font-size:24px}
+ .stat label{font-size:8px;min-height:0}
+ .main-grid{gap:38px}
+ .panel{padding:0}
+ .panel-head{align-items:center;gap:10px}
+ h2{font-size:23px}
+ .filterbar{overflow-x:auto;flex-wrap:nowrap}
+ .filter{white-space:nowrap;padding:10px 11px}
+ .filter:first-child{padding-left:0}
+ .history-table{min-width:690px}
+ .history-table th,.history-table td{padding:13px 9px}
+ .side-stack{display:flex;gap:30px}
+ .side-stack .panel:first-child{grid-column:auto}
+ .vehicle-details{gap:17px 12px}
+ .gallery img{height:100px}
+ .gallery img:first-child{height:145px}
+ .modal-backdrop{padding:10px}
+ .modal{padding:20px 16px}
+ .modal-head h2{font-size:24px}
+ .form-footer .primary{min-height:48px}
+ .footer{margin-top:40px}
+}
+@media print{
+ :root{--bg:#fff;--text:#20231f}
+ body{background:#fff!important;color:#20231f!important}
+ .shell{display:none!important}
+ #printSheet{color:#20231f!important}
+}
+</style>
 </head>
 <body>
 <div class="shell"><header class="topbar"><div class="brand" aria-label="Range Rover Velar"><span class="brand-main">RANGE ROVER</span><span class="brand-divider">／</span><span class="brand-sub">VELAR</span></div><div class="top-actions"><button class="ghost-btn" id="printAllBtn" type="button">Imprimer / PDF</button><button class="ghost-btn" id="exportBtn">↓ Exporter</button><button class="icon-btn" id="importBtn" aria-label="Importer une sauvegarde">↑</button><input type="file" id="importFile" accept="application/json" hidden></div></header>
