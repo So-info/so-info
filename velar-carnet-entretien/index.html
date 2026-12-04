@@ -582,6 +582,41 @@ h1 span{color:#d2bd94!important}
 }
 </style>
 
+
+<style>
+/* iPhone keyboard-aware entry sheet */
+.modal-backdrop.open{
+ position:fixed!important;inset:0!important;height:var(--vvh,100dvh)!important;
+ min-height:0!important;padding:8px 10px max(8px,env(safe-area-inset-bottom))!important;
+ align-items:flex-start!important;justify-content:center!important;overflow:hidden!important;
+}
+.modal-backdrop.open .modal{
+ width:min(600px,100%)!important;max-height:calc(var(--vvh,100dvh) - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+ margin:0!important;overflow-x:hidden!important;overflow-y:auto!important;
+ overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
+ padding:15px 15px 10px!important;
+}
+.modal-head{position:sticky!important;top:-15px!important;z-index:5!important;padding:8px 0 11px!important;margin:0 0 12px!important;background:#faf9f5!important}
+.modal-head h2{color:#202923!important}
+.form-grid{gap:11px!important}
+.field{min-width:0!important}
+.field input,.field select,.field textarea{box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;font-size:16px!important;line-height:1.4!important}
+.field textarea{white-space:pre-wrap!important;overflow-wrap:anywhere!important;word-break:normal!important;min-height:105px!important;resize:vertical!important}
+.form-footer{position:sticky!important;bottom:-10px!important;z-index:4!important;background:#faf9f5!important;padding:11px 0 max(8px,env(safe-area-inset-bottom))!important;margin-top:12px!important;box-shadow:0 -8px 14px #faf9f5!important}
+.form-footer .hint{color:#777d76!important}
+@media(max-width:650px){
+ .modal-backdrop.open{padding: max(6px,env(safe-area-inset-top)) 8px 6px!important}
+ .modal-backdrop.open .modal{max-height:calc(var(--vvh,100dvh) - max(6px,env(safe-area-inset-top)) - 6px)!important;padding:12px 13px 8px!important;border-radius:10px!important}
+ .modal-head{top:-12px!important}
+ .form-grid{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ .field,.field.full{grid-column:1!important;width:100%!important}
+ .field label{font-size:10px!important}
+ .field input,.field select{height:48px!important;min-height:48px!important}
+ .field textarea{min-height:92px!important}
+ .form-footer .primary{min-height:48px!important;font-size:13px!important}
+}
+</style>
+
 </head>
 <body>
 <div class="shell"><header class="topbar"><div class="brand" aria-label="Range Rover Velar"><span class="brand-main">RANGE ROVER</span><span class="brand-divider">／</span><span class="brand-sub">VELAR</span></div><div class="top-actions"><button class="ghost-btn" id="printAllBtn" type="button">Imprimer / PDF</button><button class="ghost-btn" id="exportBtn">↓ Exporter</button><button class="icon-btn" id="importBtn" aria-label="Importer une sauvegarde">↑</button><input type="file" id="importFile" accept="application/json" hidden></div></header>
@@ -627,6 +662,21 @@ function open(r=null){$('entryForm').reset();$('entryId').value=r?.id||'';$('mod
  window.print();
  setTimeout(done,1500);
 }
-function notify(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>$('toast').classList.remove('show'),2300)}$('addBtn').addEventListener('click',()=>open());$('printAllBtn').addEventListener('click',()=>printHistory());$('closeModal').addEventListener('click',close);$('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});$('entryForm').addEventListener('submit',e=>{e.preventDefault();const id=$('entryId').value||crypto.randomUUID(),r={id,date:$('entryDate').value,km:Number($('entryKm').value),type:$('entryType').value,category:$('entryCategory').value,garage:$('entryGarage').value.trim(),cost:$('entryCost').value===''?'':Number($('entryCost').value),note:$('entryNote').value.trim()},i=records.findIndex(x=>x.id===id);if(i>=0)records[i]=r;else records.push(r);currentKm=Math.max(currentKm,r.km||0);save();close();notify(i>=0?'Intervention mise à jour':'Intervention enregistrée')});$('kmInput').addEventListener('change',()=>{const v=Number($('kmInput').value);if(Number.isFinite(v)&&v>=0){currentKm=v;save();notify('Kilométrage mis à jour')}});$('filters').querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{activeFilter=b.dataset.filter;$('filters').querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render()}));$('exportBtn').addEventListener('click',()=>{const data={vehicle:{make:'Land Rover',model:'Range Rover Velar',version:'2.0P 250CH R-Dynamic AWD BVA',vin:'SALYA2BX3KA798277',firstRegistration:'2018-12-05'},currentKm,records,exportedAt:new Date().toISOString()},blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='velar-carnet-entretien.json';a.click();URL.revokeObjectURL(url);notify('Sauvegarde exportée')});$('importBtn').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.records))throw Error('format');if(!confirm('Importer cette sauvegarde et remplacer le carnet actuel ?'))return;records=d.records;currentKm=Number(d.currentKm)||DEFAULT_KM;save();notify('Sauvegarde importée')}catch{alert('Impossible de lire ce fichier de sauvegarde.')}finally{e.target.value=''}});document.querySelectorAll('.gallery img').forEach(i=>i.addEventListener('click',()=>window.open(i.dataset.full,'_blank','noopener')));load()})();</script>
+function notify(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>$('toast').classList.remove('show'),2300)}$('addBtn').addEventListener('click',()=>open());$('printAllBtn').addEventListener('click',()=>printHistory());$('closeModal').addEventListener('click',close);$('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});$('entryForm').addEventListener('submit',e=>{e.preventDefault();const id=$('entryId').value||crypto.randomUUID(),r={id,date:$('entryDate').value,km:Number($('entryKm').value),type:$('entryType').value,category:$('entryCategory').value,garage:$('entryGarage').value.trim(),cost:$('entryCost').value===''?'':Number($('entryCost').value),note:$('entryNote').value.trim()},i=records.findIndex(x=>x.id===id);if(i>=0)records[i]=r;else records.push(r);currentKm=Math.max(currentKm,r.km||0);save();close();notify(i>=0?'Intervention mise à jour':'Intervention enregistrée')});$('kmInput').addEventListener('change',()=>{const v=Number($('kmInput').value);if(Number.isFinite(v)&&v>=0){currentKm=v;save();notify('Kilométrage mis à jour')}});$('filters').querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{activeFilter=b.dataset.filter;$('filters').querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render()}));$('exportBtn').addEventListener('click',()=>{const data={vehicle:{make:'Land Rover',model:'Range Rover Velar',version:'2.0P 250CH R-Dynamic AWD BVA',vin:'SALYA2BX3KA798277',firstRegistration:'2018-12-05'},currentKm,records,exportedAt:new Date().toISOString()},blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='velar-carnet-entretien.json';a.click();URL.revokeObjectURL(url);notify('Sauvegarde exportée')});$('importBtn').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.records))throw Error('format');if(!confirm('Importer cette sauvegarde et remplacer le carnet actuel ?'))return;records=d.records;currentKm=Number(d.currentKm)||DEFAULT_KM;save();notify('Sauvegarde importée')}catch{alert('Impossible de lire ce fichier de sauvegarde.')}finally{e.target.value=''}});document.querySelectorAll('.gallery img').forEach(i=>i.addEventListener('click',()=>window.open(i.dataset.full,'_blank','noopener')));
+// Keep the entry form inside the visible iPhone viewport when the keyboard opens.
+(function(){
+ const vv=window.visualViewport;
+ const sync=()=>{const h=vv?vv.height:window.innerHeight;document.documentElement.style.setProperty('--vvh',Math.max(260,h)+'px')};
+ sync();if(vv){vv.addEventListener('resize',sync);vv.addEventListener('scroll',sync)}window.addEventListener('resize',sync);
+ const modal=document.querySelector('.modal');
+ document.getElementById('entryForm')?.addEventListener('focusin',e=>{
+  sync();const target=e.target;
+  setTimeout(()=>{const box=modal.getBoundingClientRect(),r=target.getBoundingClientRect(),pad=22;
+   if(r.bottom>box.bottom-pad)modal.scrollTop+=r.bottom-box.bottom+pad;
+   else if(r.top<box.top+pad)modal.scrollTop-=box.top+pad-r.top;
+  },180);
+ });
+})();
+load()})();</script>
 </body>
 </html>
