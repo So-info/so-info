@@ -1,0 +1,1 @@
+Les photos du véhicule seront ajoutées ici lorsque l'API GitHub de transfert de fichiers binaires sera disponible. La version locale du projet contient les photos fournies.
