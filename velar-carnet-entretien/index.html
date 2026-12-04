@@ -118,10 +118,47 @@ button,input,select,textarea{-webkit-tap-highlight-color:transparent}
  #printSheet .print-meta{margin-bottom:20px}
 }
 
+
+/* Finition premium : marque, lisibilité et tableau */
+.brand{display:flex;align-items:center;gap:12px;letter-spacing:.18em}
+.brand-main{font-weight:750;color:#f5f4ed}
+.brand-divider{color:var(--gold);font-weight:400}
+.brand-sub{font-size:11px;letter-spacing:.3em;color:var(--gold2)}
+.hero-copy{position:relative}
+.hero-copy:before{content:"R";position:absolute;right:24px;top:10px;font:italic 150px/1 Georgia,serif;color:#c7ae7810;pointer-events:none}
+.history-table-wrap{box-shadow:0 10px 24px #0002}
+.history-table th{position:sticky;top:0;z-index:1}
+.history-table td{font-size:11px}
+.history-table .table-actions .mini{padding:7px 8px}
+@media(max-width:650px){
+ .brand{gap:7px;letter-spacing:.13em}
+ .brand-main{font-size:11px}
+ .brand-sub{font-size:9px}
+ .hero-copy:before{font-size:100px;right:12px;top:8px}
+ .history-table-wrap{border-radius:8px}
+ .history-table{min-width:690px}
+ .history-table th{font-size:8px}
+}
+@media print{
+ @page{size:A4 portrait;margin:14mm 15mm}
+ #printSheet .print-head{position:relative;padding:0 0 16px 0;border-bottom:2px solid #b69a61}
+ #printSheet .print-brand{display:flex;align-items:center;gap:9px;font-family:Arial,sans-serif}
+ #printSheet .print-range{font-weight:800;letter-spacing:3px;color:#18201b}
+ #printSheet .print-slash{color:#b69a61;font-size:15pt}
+ #printSheet .print-velar{font-size:8pt;letter-spacing:3px;color:#8a7040}
+ #printSheet h1{font-size:27pt;line-height:1.12;margin:11px 0 8px}
+ #printSheet .print-meta{gap:6px 22px}
+ #printSheet .print-meta div{padding:8px 0}
+ #printSheet .print-table{font-family:Georgia,"Times New Roman",serif}
+ #printSheet .print-table th{background:#f2f1ec!important;color:#4b554d;padding:9px 7px}
+ #printSheet .print-table td{padding:10px 7px}
+ #printSheet .print-footer{margin-top:22px;font-family:Arial,sans-serif;letter-spacing:.1px}
+}
+
 </style>
 </head>
 <body>
-<div class="shell"><header class="topbar"><div class="brand" aria-label="Range Rover Velar">RANGE ROVER <span>／</span> VELAR</div><div class="top-actions"><button class="ghost-btn" id="printAllBtn" type="button">Imprimer / PDF</button><button class="ghost-btn" id="exportBtn">↓ Exporter</button><button class="icon-btn" id="importBtn" aria-label="Importer une sauvegarde">↑</button><input type="file" id="importFile" accept="application/json" hidden></div></header>
+<div class="shell"><header class="topbar"><div class="brand" aria-label="Range Rover Velar"><span class="brand-main">RANGE ROVER</span><span class="brand-divider">／</span><span class="brand-sub">VELAR</span></div><div class="top-actions"><button class="ghost-btn" id="printAllBtn" type="button">Imprimer / PDF</button><button class="ghost-btn" id="exportBtn">↓ Exporter</button><button class="icon-btn" id="importBtn" aria-label="Importer une sauvegarde">↑</button><input type="file" id="importFile" accept="application/json" hidden></div></header>
 <section class="hero"><div class="hero-copy"><div class="eyebrow">Carnet numérique · Historique véhicule</div><h1>Votre Velar.<br><span style="color:var(--gold)">Son histoire.</span></h1><div class="subline">Un espace dédié au suivi de chaque entretien, réparation et intervention de votre Range Rover.</div><div class="specs"><div class="spec"><b>2.0 P · 250 ch</b><small>Motorisation essence</small></div><div class="spec"><b>R-Dynamic AWD</b><small>Transmission automatique</small></div><div class="spec"><b>2018</b><small>Mise en circulation</small></div></div></div><div class="hero-image"><img src="assets/velar-exterieur.webp" alt="Range Rover Velar gris argent vu de profil"><div class="hero-tag">Gallium / Silicon Silver</div></div></section>
 <section class="stats" aria-label="Indicateurs du carnet"><div class="stat"><label>Kilométrage actuel</label><strong id="currentKm">119 081</strong><em>km</em></div><div class="stat"><label>Interventions enregistrées</label><strong id="entryCount">0</strong></div><div class="stat"><label>Dernière intervention</label><strong id="lastDate">—</strong></div><div class="stat"><label>Dépenses suivies</label><strong id="totalCost">0 €</strong></div></section>
 <div class="main-grid"><main class="panel"><div class="panel-head"><div><span class="section-kicker">Journal de bord</span><h2>Historique d'entretien</h2></div><button class="primary" id="addBtn">＋ Ajouter</button></div><div class="filterbar" id="filters"><button class="filter active" data-filter="all">Tout voir</button><button class="filter" data-filter="Entretien">Entretiens</button><button class="filter" data-filter="Réparation">Réparations</button><button class="filter" data-filter="Contrôle">Contrôles</button><button class="filter" data-filter="Autre">Autres</button></div><div class="timeline" id="timeline"></div></main>
@@ -155,7 +192,7 @@ function open(r=null){$('entryForm').reset();$('entryId').value=r?.id||'';$('mod
  const sheet=$('printSheet');
  const field=(label,value)=>'<div><div class="print-label">'+esc(label)+'</div><p>'+esc(value||'—')+'</p></div>';
  const rows=list.map(r=>'<tr><td>'+esc(dateLabel(r.date))+'</td><td>'+Number(r.km||0).toLocaleString('fr-FR')+' km</td><td><strong>'+esc(r.category||'Intervention')+'</strong><br><span class="print-muted">'+esc(r.type)+'</span>'+(r.note?'<br><span class="print-note">'+esc(r.note)+'</span>':'')+'</td><td>'+esc(r.garage||'—')+'</td><td>'+(r.cost!==''&&r.cost!=null?money(r.cost):'—')+'</td></tr>').join('');
- sheet.innerHTML='<header class="print-head"><div class="print-brand">RANGE ROVER <span>／</span> VELAR</div><h1>Carnet d’entretien</h1><p class="print-muted">Historique du véhicule · Document généré le '+new Date().toLocaleDateString('fr-FR')+'</p></header><div class="print-meta">'+field('Véhicule','Range Rover Velar 2.0P 250 ch R-Dynamic AWD')+field('Mise en circulation','05/12/2018')+field('Kilométrage actuel',currentKm.toLocaleString('fr-FR')+' km')+field('VIN','SALYA2BX3KA798277')+'</div><h2>'+(onlyId?'Détail de l’intervention':'Historique des interventions')+'</h2><table class="print-table"><thead><tr><th>Date</th><th>Kilométrage</th><th>Intervention / remarques</th><th>Garage</th><th>Montant</th></tr></thead><tbody>'+rows+'</tbody></table><footer class="print-footer">Carnet numérique personnel · Range Rover Velar · Document destiné au suivi et à la présentation de l’historique d’entretien du véhicule.</footer>';
+ sheet.innerHTML='<header class="print-head"><div class="print-brand"><span class="print-range">RANGE ROVER</span><span class="print-slash">／</span><span class="print-velar">VELAR</span></div><h1>Carnet d’entretien</h1><p class="print-muted">Historique du véhicule · Document généré le '+new Date().toLocaleDateString('fr-FR')+'</p></header><div class="print-meta">'+field('Véhicule','Range Rover Velar 2.0P 250 ch R-Dynamic AWD')+field('Mise en circulation','05/12/2018')+field('Kilométrage actuel',currentKm.toLocaleString('fr-FR')+' km')+field('VIN','SALYA2BX3KA798277')+'</div><h2>'+(onlyId?'Détail de l’intervention':'Historique des interventions')+'</h2><table class="print-table"><thead><tr><th>Date</th><th>Kilométrage</th><th>Intervention / remarques</th><th>Garage</th><th>Montant</th></tr></thead><tbody>'+rows+'</tbody></table><footer class="print-footer">Carnet numérique personnel · Range Rover Velar · Document destiné au suivi et à la présentation de l’historique d’entretien du véhicule.</footer>';
  sheet.style.display='block';
  const done=()=>{sheet.style.display='none';window.removeEventListener('afterprint',done)};
  window.addEventListener('afterprint',done);
